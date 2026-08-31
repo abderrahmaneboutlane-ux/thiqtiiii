@@ -1,0 +1,231 @@
+/* Petites classes utilitaires pro (retirées du HTML inline pour le port React) */
+
+.tag-o {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #b45309;
+}
+
+/* Badges inventaire (Neuf / Occasion) sur les cartes et fiches */
+.tag-neuf {
+  background: #6d5dfc;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+}
+.tag-occasion {
+  background: #f59e0b;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+}
+.tag-fixed {
+  position: static;
+  display: inline-flex;
+}
+
+/* Rang circulaire des cartes demo */
+.tag-rnd {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+
+/* Chevrons / icônes flottantes du hero */
+.hf-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+.hf-ico svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hf-ico.b {
+  background: rgba(109, 93, 252, 0.1);
+  color: #6d5dfc;
+}
+.hf-ico.b svg {
+  stroke: #6d5dfc;
+}
+.hf-ico.p {
+  background: rgba(109, 40, 217, 0.1);
+  color: #6d28d9;
+}
+.hf-ico.p svg {
+  stroke: #6d28d9;
+}
+
+/* Icônes cartes catégories (home) */
+.cc-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.cc-ico svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cc-ico.blue {
+  background: rgba(109, 93, 252, 0.08);
+}
+.cc-ico.blue svg {
+  stroke: #6d5dfc;
+}
+.cc-ico.green {
+  background: rgba(5, 150, 105, 0.09);
+}
+.cc-ico.green svg {
+  stroke: #059669;
+}
+.cc-ico.purple {
+  background: rgba(109, 40, 217, 0.08);
+}
+.cc-ico.purple svg {
+  stroke: #6d28d9;
+}
+.cc-ico.amber {
+  background: rgba(217, 119, 6, 0.09);
+}
+.cc-ico.amber svg {
+  stroke: #d97706;
+}
+
+/* Cartes catégories cliquables */
+.cat-card,
+.step-card {
+  cursor: pointer;
+}
+.cat-card:hover .cc-go {
+  gap: 6px;
+}
+.cc-go {
+  transition: gap 0.25s var(--ease);
+}
+
+/* Tableau comparateur : image + ville dans l'en-tête */
+.c-hd-img img {
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  width: 100%;
+}
+.c-hd-city {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Analyse IA (points forts / faibles) */
+.ai-li {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  padding: 2px 0;
+}
+.ai-li-no {
+  color: #dc2626;
+}
+
+/* Reveal au scroll (groupes Home : marques, catégories, étapes, CTA) */
+@keyframes rvIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rv-group > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.rv-group.in > * {
+  opacity: 1;
+  transform: none;
+  animation: rvIn 0.65s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Tilt caméra du hero (souris fine uniquement, désactivé en tactile/reduced-motion) */
+.hero-car-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.3s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Micro-interactions barre de recherche hero */
+@keyframes micGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(109, 93, 252, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(109, 93, 252, 0.15);
+  }
+}
+.hero-search .hs-mic:hover {
+  color: var(--primary-blue);
+  background: rgba(109, 93, 252, 0.08);
+  animation: micGlow 1.6s ease-in-out infinite;
+}
+.hero-search .hs-mic:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(109, 93, 252, 0.3);
+}
+.hero-search .hs-go:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(109, 93, 252, 0.32);
+}
+.hero-search .hs-go:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-group > *,
+  .rv-group.in > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-car-tilt {
+    transform: none !important;
+  }
+  .hero-search .hs-mic:hover {
+    animation: none;
+  }
+}

@@ -1,0 +1,612 @@
+/* ═══════════════════════════════════════════════════════════
+   THIQTI — SENIFF PREMIUM (surcouche CSS, home & pro)
+   Charge en dernier → remplace les fichiers precedents sans
+   renommer/supprimer aucune classe existante.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ---------- 1. TON & OMELHES (teintés bleu, jamais gris pur) ---------- */
+:root {
+  --pre-ink: #0a1633;
+  --pre-shadow-sm: 0 10px 26px -10px rgba(109, 93, 252, 0.18);
+  --pre-shadow-md: 0 20px 46px -16px rgba(10, 22, 51, 0.16);
+  --pre-shadow-hi: 0 26px 60px -18px rgba(109, 93, 252, 0.3);
+  --pre-glass-card: rgba(255, 255, 255, 0.86);
+  --pre-glass-blur: blur(20px) saturate(160%);
+}
+
+/* Grain très subtil pour casser l'aspect "dégradé SaaS" plat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. TYPOGRAPHIE : H1 hero mémorable ---------- */
+.hero-card {
+  padding: 2.75rem 2.4rem;
+}
+.hero-card h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.1rem;
+}
+.hero-card h1 em {
+  position: relative;
+}
+.hero-card h1 em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.05em;
+  height: 0.12em;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(109, 93, 252, 0.55), rgba(109, 40, 217, 0.35));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: emLine 0.9s 0.35s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+@keyframes emLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Hiérarchie uniforme des h2 de section */
+.sec-head h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  letter-spacing: -0.03em;
+}
+.sec-head p {
+  max-width: 60ch;
+}
+
+/* ---------- 3. NAVIGATION ---------- */
+.topnav {
+  transition: min-height 0.3s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 0.3s ease, background 0.3s ease;
+}
+.topnav.scrolled {
+  min-height: 58px;
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 14px 46px rgba(10, 22, 51, 0.12), inset 0 1px 0 #fff;
+}
+.tnl {
+  position: relative;
+}
+.tnl.on::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: #6d5dfc;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: tnlIn 0.3s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+@keyframes tnlIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- 4. HERO : recherche, chips, trust, voiture, badges ---------- */
+.hero-split {
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 44px);
+}
+.hero-search {
+  box-shadow: 0 16px 42px rgba(10, 22, 51, 0.09);
+}
+.hero-search:focus-within {
+  border-color: rgba(109, 93, 252, 0.5) !important;
+  box-shadow: 0 0 0 4px rgba(109, 93, 252, 0.09), 0 22px 55px rgba(109, 93, 252, 0.16) !important;
+}
+.hero-search .hs-go svg {
+  transition: transform 0.22s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.hero-search .hs-go:hover svg {
+  transform: translateX(3px);
+}
+
+.hero-chips .chip {
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: var(--pre-shadow-sm);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-chips .chip:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(109, 93, 252, 0.55);
+  box-shadow: 0 12px 26px -8px rgba(109, 93, 252, 0.22);
+  background: #fff;
+}
+
+.hero-trust .ht-n {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Reflet sous la voiture qui "respire" doucement */
+@keyframes carBreath {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+.car-platform {
+  animation: carBreath 4.6s ease-in-out infinite;
+}
+
+/* Badges flottants : glass harmonisé avec les cartes */
+.hfloat {
+  background: var(--pre-glass-card);
+  backdrop-filter: var(--pre-glass-blur);
+  -webkit-backdrop-filter: var(--pre-glass-blur);
+  box-shadow: var(--pre-shadow-md);
+}
+
+/* ---------- 5. MARQUES ---------- */
+.brand-pill:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px -8px rgba(109, 93, 252, 0.28);
+}
+
+/* ---------- 6. CATÉGORIES ---------- */
+.cats-grid {
+  perspective: 1200px;
+}
+.cat-card .cc-ico {
+  transition: transform 0.3s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 0.3s ease;
+}
+.cat-card:hover .cc-ico {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 12px 26px -8px rgba(109, 93, 252, 0.28);
+}
+.cat-card:hover {
+  border-color: rgba(109, 93, 252, 0.35) !important;
+  box-shadow: 0 22px 48px -16px rgba(109, 93, 252, 0.22) !important;
+}
+.cc-ico.blue {
+  background: linear-gradient(135deg, rgba(109, 93, 252, 0.16), rgba(37, 99, 235, 0.05));
+}
+.cc-ico.green {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.16), rgba(5, 150, 105, 0.04));
+}
+.cc-ico.purple {
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.15), rgba(109, 40, 217, 0.04));
+}
+.cc-ico.amber {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.16), rgba(217, 119, 6, 0.04));
+}
+
+/* ---------- 7. ÉTAPES : parcours + numéro watermark ---------- */
+.steps-grid {
+  position: relative;
+}
+.steps-grid::before {
+  content: "";
+  position: absolute;
+  top: 56%;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(109, 93, 252, 0.22) 30%, rgba(109, 40, 217, 0.22) 70%, transparent);
+  pointer-events: none;
+}
+.step-card {
+  z-index: 1;
+}
+.step-card::before {
+  content: attr(data-n);
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: rgba(109, 93, 252, 0.07);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.step-card:hover {
+  box-shadow: var(--pre-shadow-hi);
+}
+
+/* ---------- 8. CTA BANNER ---------- */
+.cta-banner::before,
+.cta-banner::after {
+  pointer-events: none;
+}
+.cta-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 72% 25%, #000 12%, transparent 74%);
+  mask-image: radial-gradient(ellipse 80% 70% at 72% 25%, #000 12%, transparent 74%);
+}
+.btn-cta-assistant {
+  transition: transform 0.22s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.22s ease;
+}
+.btn-cta-assistant svg {
+  transition: transform 0.22s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.btn-cta-assistant:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 44px rgba(109, 93, 252, 0.35);
+}
+.btn-cta-assistant:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- 9. FOOTER : ligne de lumière + underline animé ---------- */
+.site-footer {
+  position: relative;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(109, 93, 252, 0.3), transparent);
+}
+.footer-links a,
+.footer-links button {
+  position: relative;
+}
+.footer-links a::after,
+.footer-links button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: var(--primary-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.footer-links a:hover::after,
+.footer-links button:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 10. BOTTOM NAV : pulse discret de l'anneau actif ---------- */
+@keyframes ringPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(109, 93, 252, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(109, 93, 252, 0);
+  }
+}
+.bnav-center.active .bnav-ring {
+  animation: ringPulse 2.6s ease-out infinite;
+}
+
+/* ---------- 11. ACCESSIBILITÉ : focus-visible cohérent ---------- */
+.hero-search input:focus-visible,
+.hero-search .hs-mic:focus-visible,
+.hero-search .hs-go:focus-visible,
+.btn-topnav:focus-visible,
+.btn-cta-assistant:focus-visible,
+.chip:focus-visible,
+.brand-pill:focus-visible,
+.cat-card:focus-visible,
+.cat-card .cc-go:focus-visible,
+.step-card:focus-visible,
+.footer-links a:focus-visible,
+.footer-links button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(109, 93, 252, 0.4), 0 0 0 6px rgba(109, 93, 252, 0.1);
+}
+
+/* ---------- 12. REDUCED MOTION : états finaux statiques ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-card h1 em::after,
+  .tnl.on::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .car-platform {
+    animation: none;
+  }
+  .bnav-center.active .bnav-ring {
+    animation: none;
+  }
+  body::before {
+    display: none;
+  }
+}
+
+/* ---------- 13. RESPONSIVE : masquer la ligne de parcours sur petit ---------- */
+@media (max-width: 900px) {
+  .steps-grid::before {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   14. FOND VOITURE ANIMÉ — héro home + page assistant
+   Animation subtile (ken-burns lent) : dérive douce, jamais
+   agressive. Veille à ce que le contenu reste lisible.
+   ═══════════════════════════════════════════════════════════ */
+@keyframes carKenBurns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.07) translate(-1.5%, -1%);
+  }
+}
+
+/* --- Héro (home) : la voiture en fond derrière la carte en verre --- */
+.hero::before,
+.hero::after,
+.hero-car-bg-layer,
+.ast-car-bg {
+  --no-keyframes: none;
+}
+.hero::before {
+  background:
+    linear-gradient(115deg, rgba(10, 16, 51, 0.32) 0%, rgba(10, 16, 51, 0.5) 100%),
+    radial-gradient(circle at 74% 34%, rgba(109, 93, 252, 0.24), transparent 46%),
+    url(/bg/hero-car-bg.jpg) center / cover no-repeat !important;
+  background-color: #0a1633;
+  mask-image: none;
+  -webkit-mask-image: none;
+  transform-origin: 72% 58%;
+  will-change: transform;
+  animation: carKenBurns 46s ease-in-out infinite alternate;
+}
+.hero {
+  background-color: #0a1633;
+  color: #fff;
+}
+/* Le h1 et les blocs en verre restent lisibles sur le fond sombre */
+.hero .tagline {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.hero .tagline .dot {
+  background: #22a9f0;
+  box-shadow: 0 0 10px #22a9f0;
+}
+.hero-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 24px 60px rgba(10, 16, 51, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.hero .hero-chips .chip {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(13, 18, 48, 0.08);
+  color: var(--text-secondary);
+}
+.hero .hero-trust .ht-l {
+  color: rgba(13, 18, 48, 0.75);
+}
+.hero-trust .ht-n {
+  color: var(--txt-brand, var(--sky-dark));
+}
+
+/* --- Page assistant : la voiture en fond derrière le chat en verre --- */
+.ast-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #0a1633;
+}
+.ast-car-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(10, 16, 51, 0.66), rgba(10, 16, 51, 0.42)),
+    url(/bg/hero-car-bg.jpg) center / cover no-repeat;
+  background-color: #0a1633;
+  transform-origin: 72% 58%;
+  will-change: transform;
+  animation: carKenBurns 46s ease-in-out infinite alternate;
+}
+.ast-shell > *:not(.ast-car-bg) {
+  position: relative;
+  z-index: 1;
+}
+.ast-shell .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 24px 60px rgba(10, 16, 51, 0.4);
+}
+
+/* Version mobile : image resserrée, plus légère */
+@media (max-width: 768px) {
+  .hero::before {
+    background:
+      linear-gradient(115deg, rgba(10, 16, 51, 0.36) 0%, rgba(10, 16, 51, 0.55) 100%),
+      radial-gradient(circle at 74% 34%, rgba(109, 93, 252, 0.22), transparent 46%),
+      url(/bg/hero-car-bg-mobile.jpg) center / cover no-repeat !important;
+  }
+  .ast-car-bg {
+    background:
+      linear-gradient(rgba(10, 16, 51, 0.68), rgba(10, 16, 51, 0.46)),
+      url(/bg/hero-car-bg-mobile.jpg) center / cover no-repeat;
+  }
+}
+
+/* Accessibilité : animation coupée, fond statique */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .ast-car-bg {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   15. NOTIFICATION CHAT AU SCROLL — invitation "voiture idéale"
+   Apparaît après un début de défilement, une fois par session.
+   ═══════════════════════════════════════════════════════════ */
+@keyframes chatNoticeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes noticePing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 169, 240, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(34, 169, 240, 0);
+  }
+}
+.chat-notice {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  z-index: 59;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(360px, calc(100vw - 40px));
+  padding: 12px 14px 12px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 44px rgba(10, 16, 51, 0.28), inset 0 1px 0 #fff;
+  animation: chatNoticeIn 0.5s var(--ease-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  cursor: pointer;
+}
+.chat-notice .cn-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6d5dfc, #22a9f0);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(109, 93, 252, 0.4);
+  animation: noticePing 2.4s ease-out infinite;
+}
+.chat-notice .cn-text {
+  min-width: 0;
+  flex: 1;
+}
+.chat-notice .cn-title {
+  font-family: var(--font-title);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main, #0d1230);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.chat-notice .cn-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted, #5d6690);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.chat-notice .cn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #6d5dfc;
+}
+.chat-notice .cn-cta svg {
+  transition: transform 0.2s ease;
+}
+.chat-notice:hover .cn-cta svg {
+  transform: translateX(3px);
+}
+.chat-notice .cn-close {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 18, 48, 0.06);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.chat-notice .cn-close:hover {
+  background: rgba(13, 18, 48, 0.12);
+  color: var(--ink);
+}
+.chat-notice .cn-go-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-notice .cn-full {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted, #5d6690);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chat-notice .cn-full:hover {
+  color: #6d5dfc;
+}
+@media (max-width: 480px) {
+  .chat-notice {
+    right: 12px;
+    bottom: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-notice,
+  .chat-notice .cn-avatar {
+    animation: none;
+  }
+}

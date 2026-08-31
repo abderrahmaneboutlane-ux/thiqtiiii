@@ -1,0 +1,318 @@
+/* ═══════════════════════════════════════════════════════════
+   THIQTI — MOBILE PERFORMANCE + MICRO-ANIMATIONS (v1.0)
+   Gate GPU-heavy ops on mobile. Add smooth transitions.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ----------------------------------------------------------------
+   1. MOBILE GPU — Désactive les couches coûteuses sur tactile
+   ---------------------------------------------------------------- */
+@media (max-width: 900px) {
+  /* Supprime backdrop-filter blur (5-8 couches simultanées = jank)
+     → remplacement par fond opaque semi-transparent */
+  .glass,
+  .glass-card,
+  .chip,
+  .segmented,
+  .input-field,
+  .btn-secondary {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  /* Supprime le background-attachment: fixed (recomposite à chaque scroll) */
+  body {
+    background-attachment: scroll !important;
+  }
+
+  /* Désactive le body::before noise overlay (z-index: 9999 = extra layer) */
+  body::before {
+    display: none !important;
+  }
+
+  /* Désactive les transforms 3D preserve-3d / perspective / will-change
+     sur les cartes (chaque carte = 1 couche GPU) */
+  .card, .ast-card, .hero-search-box, .stat,
+  .btn, .chip, .bnav-item, .bottomnav,
+  .hero-mesh, .hero-orb {
+    transform-style: flat !important;
+    will-change: auto !important;
+  }
+  .hero, .results-grid, .fav-grid, .compare-wrap,
+  .ast-sb-features, .ast-body, .vh-wrap,
+  #page-compare, #page-favorites {
+    perspective: none !important;
+  }
+
+  /* Simplifie les box-shadows (3 → 1 couche) */
+  .btn-p, .btn-ai {
+    box-shadow: 0 4px 12px rgba(109, 93, 252, 0.22) !important;
+  }
+  .btn-p:active, .btn-ai:active {
+    box-shadow: 0 1px 4px rgba(109, 93, 252, 0.18) !important;
+  }
+  .bottomnav {
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+  }
+  .bnav-center.active .bnav-icon-center {
+    box-shadow: 0 4px 12px rgba(109, 93, 252, 0.28) !important;
+  }
+  .bnav-ring {
+    box-shadow: 0 4px 12px rgba(109, 93, 252, 0.28) !important;
+  }
+
+  /* Supprime le Ken Burns sur mobile (anim infinie sur GPU layer) */
+  .hero::before,
+  .hero-car-bg-layer,
+  .ast-car-bg {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Réduit les animations de pulsation (box-shadow anim = repaint) */
+  @keyframes ringPulse { from,to { box-shadow: none; } }
+}
+
+/* ----------------------------------------------------------------
+   2. SMOOTH TRANSITIONS — tout le site est fluide
+   ---------------------------------------------------------------- */
+/* Transitions globales sur les éléments interactifs */
+a, button, .chip, .card, .nav-link, .nav-brand,
+.segmented-item, .glass-card, .input-field {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scroll smooth global */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Conteneur de chat : scroll ultra-fluide */
+.chat-scroll, [class*="chat-"] {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+/* ----------------------------------------------------------------
+   3. TAP / CLICK EFFECTS — feedback instantané
+   ---------------------------------------------------------------- */
+/* Ripple material-style au touch/click */
+@keyframes ripple-out {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(109, 93, 252, 0.22) 0%, transparent 65%);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.ripple-host:active::after {
+  animation: ripple-out 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Press effect — carte s'enfonce au touch */
+.press-scale {
+  transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+.press-scale:active {
+  transform: scale(0.97) !important;
+  transition-duration: 0.08s !important;
+}
+
+/* ----------------------------------------------------------------
+   4. MICRO-ANIMATIONS — entrées fluides sans JS
+   ---------------------------------------------------------------- */
+@keyframes mobile-fade-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mobile-slide-up {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mobile-slide-right {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes mobile-scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes mobile-pop-in {
+  0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+  60% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Animation d'entrée pour les cartes de résultats */
+@keyframes card-stagger {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Skeleton shimmer pour le chargement */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 231, 235, 0.5) 25%,
+    rgba(229, 231, 235, 0.9) 50%,
+    rgba(229, 231, 235, 0.5) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ----------------------------------------------------------------
+   5. MOBILE CARD EFFECTS — 3D simplifié, parfait sur tactile
+   ---------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  /* Cartes : ombre portée au lieu de tilt 3D */
+  .card, .ast-card {
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+  }
+  .card:active, .ast-card:active {
+    transform: scale(0.98) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+    transition-duration: 0.08s !important;
+  }
+
+  /* Bottom nav items : pulse discrete au tap */
+  .bnav-item {
+    transition: transform 0.15s ease;
+  }
+  .bnav-item:active {
+    transform: scale(0.92);
+    transition-duration: 0.06s;
+  }
+
+  /* Chips : enfoncement au tap */
+  .chip:active {
+    transform: scale(0.95) !important;
+    transition-duration: 0.06s;
+  }
+
+  /* Cartes home / CTA / brands : effet press fluide */
+  .cat-card:active, .brand-pill:active, .step-card:active {
+    transform: scale(0.97) !important;
+    transition-duration: 0.08s !important;
+  }
+  .cat-card, .brand-pill, .step-card {
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.25s ease;
+  }
+
+  /* Boutons : press effect */
+  .btn-p, .btn-ai, .btn-g {
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+  }
+  .btn-p:active, .btn-ai:active, .btn-g:active {
+    transform: translateY(1px) scale(0.97) !important;
+    transition-duration: 0.06s;
+  }
+}
+
+/* ----------------------------------------------------------------
+   6. SCROLL-DRIVEN REVEAL — CSS only, zero JS
+   ---------------------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: mobile-fade-in 0.5s ease-out forwards;
+  animation-timeline: view();
+  animation-range: entry 0% entry 40%;
+}
+
+/* Fallback pour navigateurs sans scroll-driven animations */
+@supports not (animation-timeline: view()) {
+  .reveal-on-scroll {
+    animation: mobile-fade-in 0.6s ease-out 0.1s forwards;
+  }
+}
+
+/* ----------------------------------------------------------------
+   7. SAFE AREA + MOBILE UTILITIES
+   ---------------------------------------------------------------- */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bottomnav {
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  }
+}
+
+/* Empêche le pull-to-refresh sur les zones de chat */
+.chat-scroll, .h-dvh {
+  overscroll-behavior-y: contain;
+}
+
+/* Hardware acceleration pour les animations restantes */
+.will-animate {
+  will-change: transform, opacity;
+  contain: layout style paint;
+}
+
+/* ----------------------------------------------------------------
+   8. LOADING SKELETON COMPOSANTS
+   ---------------------------------------------------------------- */
+.skeleton-card {
+  height: 260px;
+  border-radius: 18px;
+}
+.skeleton-text {
+  height: 14px;
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+.skeleton-text.w-60 { width: 60%; }
+.skeleton-text.w-40 { width: 40%; }
+.skeleton-text.w-80 { width: 80%; }
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* ----------------------------------------------------------------
+   9. 3D CARD TAP EFFECT — subtil sur mobile sans GPU layer
+   ---------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .card-3d-tap {
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .card-3d-tap:active {
+    transform: perspective(600px) rotateX(2deg) scale(0.98) !important;
+    transition-duration: 0.1s;
+  }
+}
+
+/* ----------------------------------------------------------------
+   10. PERFORMANCE HINTS
+   ---------------------------------------------------------------- */
+.contain-layout { contain: layout; }
+.contain-paint { contain: paint; }
+.contain-content { contain: content; }
+
+/* Images lazy : fade in au chargement */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+img[loading="lazy"].loaded,
+img[loading="lazy"]:not([data-src]) {
+  opacity: 1;
+}
